@@ -15,7 +15,7 @@ class Category(models.Model):
 
 class Profile(models.Model):
     '''Stores the credentials of the user'''
-    user = models.OneToOneField(User, on_delete=models.CASCADE)
+    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='project_profile')
     first_name = models.TextField(blank=False)
     last_name = models.TextField(blank=False)
     email = models.TextField(blank=True) # blank for now to test
@@ -33,7 +33,11 @@ class Listing(models.Model):
     image = models.ImageField(blank=False)
     address = models.TextField(blank=False)
     date_posted = models.DateTimeField(auto_now_add=True)
-    status = models.TextField(default='AVAILABLE')
+    STATUS_CHOICES = [
+        ('available', 'Available'),
+        ('claimed', 'Claimed'),
+    ]
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='available')
 
     def __str__(self):
         return f'{self.poster} posted {self.category} item {self.title} {self.description} at {self.address}'
@@ -43,7 +47,12 @@ class Claim(models.Model):
     listing = models.ForeignKey(Listing, on_delete=models.CASCADE)
     claimer = models.ForeignKey(Profile, on_delete=models.CASCADE)
     en_route = models.DateTimeField(auto_now_add=True)
-    status = models.TextField(default='ON THE WAY')
+    STATUS_CHOICES = [
+        ('on the way', 'On the way'),
+        ('claimed', 'Claimed'),
+        ('cancelled', 'Cancelled'),
+    ]
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='on the way')
 
     def __str__(self):
         return f'{self.claimer} {self.status} {self.listing}'
