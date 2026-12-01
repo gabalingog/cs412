@@ -50,6 +50,7 @@ INSTALLED_APPS = [
     'rest_framework',
     'dadjokes',
     'rest_framework.authtoken',
+    'project',
 ]
 
 MIDDLEWARE = [
