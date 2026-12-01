@@ -1,3 +1,50 @@
 from django.db import models
+from django.contrib.auth.models import User
 
 # Create your models here.
+class Category(models.Model):
+    '''Stores the category of the item listed ie. furniture'''
+    name = models.TextField(blank=False)
+
+    def __str__(self):
+        return self.name
+
+# class Neighborhood(models.Model):
+#     '''Stores the neighborhood of the item listed ie. Allston for filtering location'''
+#     name = models.TextField()
+
+class Profile(models.Model):
+    '''Stores the credentials of the user'''
+    user = models.OneToOneField(User, on_delete=models.CASCADE)
+    first_name = models.TextField(blank=False)
+    last_name = models.TextField(blank=False)
+    email = models.TextField(blank=True) # blank for now to test
+    phone = models.TextField(blank=True)
+
+    def __str__(self):
+        return f'{self.first_name} {self.last_name}'
+
+class Listing(models.Model):
+    '''Stores the listing details of the item'''
+    poster = models.ForeignKey(Profile, on_delete=models.CASCADE)
+    category = models.ForeignKey(Category, on_delete=models.CASCADE)
+    title = models.TextField(blank=False)
+    description = models.TextField(blank=False)
+    image = models.ImageField(blank=False)
+    address = models.TextField(blank=False)
+    date_posted = models.DateTimeField(auto_now_add=True)
+    status = models.TextField(default='AVAILABLE')
+
+    def __str__(self):
+        return f'{self.poster} posted {self.category} item {self.title} {self.description} at {self.address}'
+
+class Claim(models.Model):
+    '''Stores users who are en route to the listing and status'''
+    listing = models.ForeignKey(Listing, on_delete=models.CASCADE)
+    claimer = models.ForeignKey(Profile, on_delete=models.CASCADE)
+    en_route = models.DateTimeField(auto_now_add=True)
+    status = models.TextField(default='ON THE WAY')
+
+    def __str__(self):
+        return f'{self.claimer} {self.status} {self.listing}'
+    
