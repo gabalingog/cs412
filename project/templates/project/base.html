@@ -1,0 +1,23 @@
+{% load static %}
+
+<html>
+    <head>
+        <title>Curb Alert!</title>
+        <link rel="stylesheet" href="{% static 'styles.css' %}">
+    </head>
+
+    <body>
+        <header>
+            <nav>
+                <ul>
+                    <li><a href="{% url 'listings' %}">Listings</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <div class="wrapper">
+            {% block content %}
+            {% endblock %}
+        </div>
+    </body>
+</html>
