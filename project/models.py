@@ -32,6 +32,8 @@ class Listing(models.Model):
     description = models.TextField(blank=False)
     image = models.ImageField(blank=False)
     address = models.TextField(blank=False)
+    latitude = models.FloatField(null=True, blank=True)
+    longitude = models.FloatField(null=True, blank=True)
     date_posted = models.DateTimeField(auto_now_add=True)
     STATUS_CHOICES = [
         ('available', 'Available'),

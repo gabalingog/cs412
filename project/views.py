@@ -2,8 +2,25 @@ from django.shortcuts import render
 from django.views.generic import TemplateView, ListView, DetailView, CreateView, UpdateView, DeleteView
 from .models import *
 from .forms import *
+import requests
 
 # Create your views here.
+def coordinates(address):
+    '''Connected to OpenStreetMap API to geocode the address'''
+    try:
+        response = requests.get(
+            'https://nominatim.openstreetmap.org/search',
+            params = {'q': address + ', Boston, MA', 'format': 'json', 'limit': 1},
+            headers = {'User-Agent': 'curb-alert'},
+            timeout = 5,
+        )
+        results = response.json() # returns empty if none was found
+        if results: # exists
+            return float(results[0]['lat']), float(results[0]['lon']) # longitude, latitude
+    except requests.RequestException:
+        pass # no pin created
+    return None, None # fallback
+
 class ListingView(ListView):
     model = Listing
     template_name = 'project/listings.html'
