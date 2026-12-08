@@ -3,6 +3,7 @@ from django.views.generic import TemplateView, ListView, DetailView, CreateView,
 from .models import *
 from .forms import *
 import requests
+from django.urls import reverse
 
 # Create your views here.
 def coordinates(address):
@@ -56,5 +57,22 @@ class ListingDetailView(DetailView):
 
     def get_context_data(self, **kwargs):
         context =  super().get_context_data(**kwargs)
-        context['on the way'] = Claim.objects.filter(listing=self.object, status='on the way').count()
+        # every claim for the listing
+        context['claims'] = Claim.objects.filter(listing=self.object)
+        # count the 'on the way' status
+        context['on_the_way'] = Claim.objects.filter(listing=self.object, status='on the way').count()
         return context
+
+class CreateListingView(CreateView):
+    '''Creates a new listing with a form and saves the listing with map coordinates'''
+    form_class = CreateListingForm
+    template_name = 'project/create_listing_form.html'
+
+    def form_valid(self, form):
+        '''Converts the user inputted address into coordinates for the map'''
+        form.instance.latitude, form.instance.longitude = coordinates(form.instance.address)
+        return super().form_valid(form) # saves
+    
+    def get_success_url(self):
+        '''Redirect to the page of new listing'''
+        return reverse('listing_detail', kwargs={'pk':self.object.pk})
