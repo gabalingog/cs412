@@ -9,7 +9,8 @@ class ListingView(ListView):
     context_object_name = 'listings'
 
     def get_queryset(self):
-        available = Listing.objects.filter(status='available')
+        # available = Listing.objects.filter(status='available')
+        available = Listing.objects.all()
         category = self.request.GET.get('category')
 
         if category: #exists
@@ -20,3 +21,8 @@ class ListingDetailView(DetailView):
     model = Listing
     template_name = 'project/listing_detail.html'
     context_object_name = 'listing'
+
+    def get_context_data(self, **kwargs):
+        context =  super().get_context_data(**kwargs)
+        context['on the way'] = Claim.objects.filter(listing=self.object, status='on the way').count()
+        return context
