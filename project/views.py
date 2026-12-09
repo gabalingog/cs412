@@ -126,3 +126,21 @@ class CreateClaimView(CreateView):
         # Google maps link for searching current location to another
         # quote() parses the addresses to place into a URL
         return 'https://www.google.com/maps/dir/?api=1&destination=' + quote(listing.address)
+
+class UpdateClaimView(UpdateView):
+    '''Update an existing claim's status'''
+    model = Claim
+    form_class = UpdateClaimForm
+    template_name = 'project/update_claim_form.html'
+
+    def form_valid(self, form):
+        '''Updates also the listing if successful claim; listing unavailable'''
+        if form.instance.status == 'claimed':
+            listing = form.instance.listing
+            listing.status = 'claimed'
+            listing.save()
+        return super().form_valid(form) # saves the claim
+    
+    def get_success_url(self):
+        '''Redirect to the listing detail'''
+        return reverse('listing_detail', kwargs={'pk': self.object.listing.pk})

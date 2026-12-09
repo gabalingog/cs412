@@ -35,4 +35,22 @@
 <p><a href="{% url 'delete_listing' listing.pk %}">Delete</a></p>
 <p><a href="{% url 'directions' listing.pk %}">Get Directions</a></p>
 
+<h2>Claims</h2>
+<div class="mc-table">
+    <div class="mc-table-head">
+        <div class="detail">Claimer</div>
+        <div class="detail">Status</div>
+        <div class="detail">En Route</div>
+    </div>
+
+    {% for claim in claims %}
+    <div class="mc-table-row">
+        <div class="detail">{{claim.claimer}}</div>
+        <div class="detail">{{ claim.get_status_display }}</div>
+        <div class="detail">{{ claim.en_route }}</div>
+        <div class="detail"><a href="{% url 'update_claim' claim.pk %}">Update</a></div>
+    </div>
+    {% endfor %}
+</div>
+
 {% endblock %}
