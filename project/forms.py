@@ -5,7 +5,7 @@ class CreateListingForm(forms.ModelForm):
     '''Create a new listing'''
     class Meta:
         model = Listing
-        fields = ['poster', 'category', 'title', 'description', 'image', 'address']
+        fields = ['category', 'title', 'description', 'image', 'address']
 
 class UpdateListingForm(forms.ModelForm):
     '''Update an existing listing'''
@@ -17,7 +17,7 @@ class CreateClaimForm(forms.ModelForm):
     '''Create a new claim to a listing'''
     class Meta:
         model = Claim
-        fields = ['claimer']
+        fields = []
 
 class UpdateClaimForm(forms.ModelForm):
     '''Update an existing claim'''

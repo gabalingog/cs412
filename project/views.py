@@ -80,6 +80,7 @@ class CreateListingView(ProjectLoginRequiredMixin, CreateView):
 
     def form_valid(self, form):
         '''Converts the user inputted address into coordinates for the map'''
+        form.instance.poster = self.request.user.project_profile
         form.instance.latitude, form.instance.longitude = coordinates(form.instance.address)
         return super().form_valid(form) # saves
     
@@ -127,6 +128,7 @@ class CreateClaimView(ProjectLoginRequiredMixin, CreateView):
     def form_valid(self, form):
         '''Saves the listing to the claim'''
         form.instance.listing = Listing.objects.get(pk = self.kwargs['pk'])
+        form.instance.claimer = self.request.user.project_profile
         return super().form_valid(form)
     
     def get_success_url(self):
