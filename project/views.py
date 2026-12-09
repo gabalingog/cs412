@@ -76,3 +76,19 @@ class CreateListingView(CreateView):
     def get_success_url(self):
         '''Redirect to the page of new listing'''
         return reverse('listing_detail', kwargs={'pk':self.object.pk})
+
+class UpdateListingView(UpdateView):
+    '''Update an existing listing'''
+    model = Listing
+    form_class = UpdateListingForm
+    template_name = 'project/update_listing_form.html'
+
+    # same as CreateListingView
+    def form_valid(self, form):
+        '''Converts the user inputted address into coordinates for the map'''
+        form.instance.latitude, form.instance.longitude = coordinates(form.instance.address)
+        return super().form_valid(form) # saves
+    
+    def get_success_url(self):
+        '''Redirect to the page of new listing'''
+        return reverse('listing_detail', kwargs={'pk':self.object.pk})

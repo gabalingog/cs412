@@ -29,5 +29,8 @@
         <div class="detail">{{listing.status}}</div>
         <div class="detail">{{on_the_way}}</div>
     </div>
+</div>
+
+<p><a href="{% url 'update_listing' listing.pk %}">Edit listing</a></p>
 
 {% endblock %}

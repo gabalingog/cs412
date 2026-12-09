@@ -10,6 +10,7 @@
         <div class="detail">Description</div>
         <div class="detail">Image</div>
         <div class="detail">Pickup Address</div>
+        <div class="detail">Coordinates</div>
         <div class="detail">Date Posted</div>
         <div class="detail">Status</div>
     </div>
@@ -26,6 +27,7 @@
             {% endif %}
         </div>
         <div class="detail">{{listing.address}}</div>
+        <div class="detail"><p>{{listing.longitude}}, {{listing.latitude}}</p></div>
         <div class="detail">{{listing.date_posted}}</div>
         <div class="detail">{{listing.status}}</div>
     </div>
