@@ -1,0 +1,21 @@
+{% extends 'project/base.html' %}
+
+{% block content %}
+
+<h2>Login</h2>
+
+<form action="{% url 'project_login' %}" method="POST">
+    {% csrf_token %}
+    {{form.as_p}}
+
+    <input type="submit" value="Login">
+
+    {% if request.GET.next %} 
+    <input type="hidden" name="next" value="{{ request.GET.next }}">
+    {% else %}
+    <!-- defaults to all listings page -->
+    <input type="hidden" name="next" value="{% url 'listings' %}">
+    {% endif %}
+</form>
+
+{% endblock %}

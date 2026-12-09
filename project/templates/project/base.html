@@ -11,8 +11,27 @@
             <nav>
                 <ul>
                     <li><a href="{% url 'listings' %}">Listings</a></li>
-                    <li><a href="{% url 'create_listing' %}">Post</a></li>
+
+                    <!-- everything else must be accessed by logging in -->
+                    {% if request.user.is_authenticated %}
+                        <li><a href="{% url 'create_listing' %}">Post</a></li>
+                        <li><a href="{% url 'map' %}">Map</a></li>
+                        <li>
+                            <form action="{% url 'project_logout' %}" method="POST">
+                                {% csrf_token %}
+                                <button type="submit">Logout</button>
+                            </form>
+                        </li>
+                    {% else %}
+                        <li><a href="{% url 'project_login' %}">Login</a></li>
+                    {% endif %}
                 </ul>
+
+                {% if request.user.is_authenticated %}
+                    @{{request.user}}
+                {% else %}
+                    Not logged in
+                {% endif %}
             </nav>
         </header>
 

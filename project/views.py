@@ -7,6 +7,7 @@ from django.urls import reverse
 from urllib.parse import quote # to parse addresses with spaces
 from rest_framework import generics
 from .serializers import *
+from django.contrib.auth.mixins import LoginRequiredMixin
 
 # Create your views here.
 def coordinates(address):
@@ -24,6 +25,12 @@ def coordinates(address):
     except requests.RequestException:
         pass # no pin created
     return None, None # fallback
+
+class ProjectLoginRequiredMixin(LoginRequiredMixin):
+    '''Restricts pages to only logged in users, redirects guests to login page'''
+
+    def get_login_url(self):
+        return reverse('project_login')
 
 class ListingView(ListView):
     model = Listing
@@ -66,7 +73,7 @@ class ListingDetailView(DetailView):
         context['on_the_way'] = Claim.objects.filter(listing=self.object, status='on the way').count()
         return context
 
-class CreateListingView(CreateView):
+class CreateListingView(ProjectLoginRequiredMixin, CreateView):
     '''Creates a new listing with a form and saves the listing with map coordinates'''
     form_class = CreateListingForm
     template_name = 'project/create_listing_form.html'
@@ -80,7 +87,7 @@ class CreateListingView(CreateView):
         '''Redirect to the page of new listing'''
         return reverse('listing_detail', kwargs={'pk':self.object.pk})
 
-class UpdateListingView(UpdateView):
+class UpdateListingView(ProjectLoginRequiredMixin, UpdateView):
     '''Update an existing listing'''
     model = Listing
     form_class = UpdateListingForm
@@ -96,7 +103,7 @@ class UpdateListingView(UpdateView):
         '''Redirect to the page of new listing'''
         return reverse('listing_detail', kwargs={'pk':self.object.pk})
 
-class DeleteListingView(DeleteView):
+class DeleteListingView(ProjectLoginRequiredMixin, DeleteView):
     '''Delete an existing listing and its claims'''
     model = Listing
     template_name = 'project/delete_listing_form.html'
@@ -106,7 +113,7 @@ class DeleteListingView(DeleteView):
         '''Redirect to listings page after deleting'''
         return reverse('listings')
 
-class CreateClaimView(CreateView):
+class CreateClaimView(ProjectLoginRequiredMixin, CreateView):
     '''User changes the status and gets the directions to the listing address'''
     form_class = CreateClaimForm
     template_name = 'project/create_claim_form.html'
@@ -129,7 +136,7 @@ class CreateClaimView(CreateView):
         # quote() parses the addresses to place into a URL
         return 'https://www.google.com/maps/dir/?api=1&destination=' + quote(listing.address)
 
-class UpdateClaimView(UpdateView):
+class UpdateClaimView(ProjectLoginRequiredMixin, UpdateView):
     '''Update an existing claim's status'''
     model = Claim
     form_class = UpdateClaimForm
@@ -159,3 +166,12 @@ class ListingAPIView(generics.ListAPIView):
         if category:
             listings = listings.filter(category = category)
         return listings
+
+class MapView(ProjectLoginRequiredMixin, TemplateView):
+    '''Creates the map and takes pins from the API for the listings'''
+    template_name = 'project/map.html'
+    
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['categories'] = Category.objects.all() # filter
+        return context

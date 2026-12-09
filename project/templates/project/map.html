@@ -1,0 +1,79 @@
+{% extends 'project/base.html' %}
+
+{% block content %}
+<h2>Map</h2>
+
+<select id="category">
+        <option value="">Any category</option>
+        {% for c in categories %}
+        <option value="{{c.pk}}"{{ c.name }}</option>
+        {% endfor %}
+</select>
+
+<!-- Using Leaflet to show OpenStreetMap -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<div id="map" style="height: 500px;"></div>
+
+<!-- Utilized AI help in implementing the map interface for the structure of the script -->
+<script>
+    // 0 as placeholder for listing id
+    const apiUrl = "{% url 'api_listings' %}";
+    const detailUrl = "{% url 'listing_detail' 0 %}";
+    const directionsUrl = "{% url 'directions' 0 %}";
+
+    // map centered to start in BU
+    const map = L.map('map').setView([42.3505, -71.1054], 13);
+
+    // map pictures from OpenStreetMap
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors',
+        referrerPolicy: 'strict-origin-when-cross-origin'
+    }).addTo(map);
+
+    const pins = L.layerGroup().addTo(map);
+
+    async function loadPins() {
+        const category = document.getElementById('category').value;
+        const response = await fetch(`${apiUrl}?category=${category}`);
+        const listings = await response.json();
+
+        pins.clearLayers();  // remove the old pins first
+
+        listings.forEach(p => {
+            // build the popup piece by piece so typed text can't break the page
+            const box = document.createElement('div');
+
+            const title = document.createElement('b');
+            title.textContent = p.title;
+
+            const address = document.createElement('div');
+            address.textContent = p.address;
+
+            const img = document.createElement('img');
+            img.src = p.image;
+            img.width = 150;
+
+            const details = document.createElement('a');
+            details.href = detailUrl.replace('/0', '/' + p.id);
+            details.textContent = 'Details';
+
+            const directions = document.createElement('a');
+            directions.href = directionsUrl.replace('/0', '/' + p.id);
+            directions.textContent = 'Get directions';
+
+            box.append(title, address, img, document.createElement('br'),
+                       details, ' | ', directions);
+
+            // place the pin at the listing's coordinates and attach the popup
+            L.marker([p.latitude, p.longitude]).addTo(pins).bindPopup(box);
+        });
+    }
+
+    // reload the pins when a different category is chosen, and once on page load
+    document.getElementById('category').addEventListener('change', loadPins);
+    loadPins();
+</script>
+
+{% endblock %}
