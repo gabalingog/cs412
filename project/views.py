@@ -5,6 +5,8 @@ from .forms import *
 import requests
 from django.urls import reverse
 from urllib.parse import quote # to parse addresses with spaces
+from rest_framework import generics
+from .serializers import *
 
 # Create your views here.
 def coordinates(address):
@@ -12,7 +14,7 @@ def coordinates(address):
     try:
         response = requests.get(
             'https://nominatim.openstreetmap.org/search',
-            params = {'q': address + ', Boston, MA', 'format': 'json', 'limit': 1},
+            params = {'q': address, 'format': 'json', 'limit': 1},
             headers = {'User-Agent': 'curb-alert'},
             timeout = 5,
         )
@@ -144,3 +146,16 @@ class UpdateClaimView(UpdateView):
     def get_success_url(self):
         '''Redirect to the listing detail'''
         return reverse('listing_detail', kwargs={'pk': self.object.listing.pk})
+    
+class ListingAPIView(generics.ListAPIView):
+    '''API returns the listings with map location'''
+    serializer_class = ListingSerializer
+    pagination_class = None # needs everything
+
+    def get_queryset(self):
+        '''Only available listings with latitudes per category'''
+        listings = Listing.objects.filter(status = 'available', latitude__isnull = False)
+        category = self.request.query_params.get('category')
+        if category:
+            listings = listings.filter(category = category)
+        return listings

@@ -10,4 +10,5 @@ urlpatterns = [
     path('listing/<int:pk>/delete', DeleteListingView.as_view(), name='delete_listing'),
     path('listing/<int:pk>/directions', CreateClaimView.as_view(), name='directions'),
     path('claim/<int:pk>/update', UpdateClaimView.as_view(), name='update_claim'),
+    path('api/listings', ListingAPIView.as_view(), name='api_listings'),
 ]
