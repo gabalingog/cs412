@@ -2,6 +2,18 @@
 
 {% block content %}
 <h2>All Listings</h2>
+
+<form action="" method="GET" class="site-form">
+    <select name="category">
+        <option value="">Any category</option>
+        {% for c in categories %}
+        <option value="{{c.pk}}" {% if c.pk|stringformat:"s" == sel_category %}selected{% endif %}>{{ c.name }}</option>
+        {% endfor %}
+    </select>
+    <input type="text" name="q" value="{{sel_q}}" placeholder="Search...">
+    <input type="submit" value="Filter">
+</form>
+
 <div class="mc-table">
     <div class="mc-table-head">
         <div class="detail">Poster</div>
