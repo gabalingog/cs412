@@ -1,0 +1,17 @@
+{% extends 'project/base.html' %}
+
+{% block content %}
+<h2>Delete listing</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    <p>This cannot be undone. Are you sure you want to delete?</p>
+    <input type="submit" value="Delete">
+</form>
+
+<!-- Cancel, don't delete -->
+<form action="{% url 'listing_detail' listing.pk %}" method="GET">
+    <input type="submit" value="Cancel">
+</form>
+
+{% endblock %}

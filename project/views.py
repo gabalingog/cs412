@@ -4,6 +4,7 @@ from .models import *
 from .forms import *
 import requests
 from django.urls import reverse
+from urllib.parse import quote # to parse addresses with spaces
 
 # Create your views here.
 def coordinates(address):
@@ -92,3 +93,36 @@ class UpdateListingView(UpdateView):
     def get_success_url(self):
         '''Redirect to the page of new listing'''
         return reverse('listing_detail', kwargs={'pk':self.object.pk})
+
+class DeleteListingView(DeleteView):
+    '''Delete an existing listing and its claims'''
+    model = Listing
+    template_name = 'project/delete_listing_form.html'
+    context_object_name = 'listing'
+
+    def get_success_url(self):
+        '''Redirect to listings page after deleting'''
+        return reverse('listings')
+
+class CreateClaimView(CreateView):
+    '''User changes the status and gets the directions to the listing address'''
+    form_class = CreateClaimForm
+    template_name = 'project/create_claim_form.html'
+
+    def get_context_data(self, **kwargs):
+        '''Finds the listing'''
+        context = super().get_context_data(**kwargs)
+        context['listing'] = Listing.objects.get(pk = self.kwargs['pk'])
+        return context
+    
+    def form_valid(self, form):
+        '''Saves the listing to the claim'''
+        form.instance.listing = Listing.objects.get(pk = self.kwargs['pk'])
+        return super().form_valid(form)
+    
+    def get_success_url(self):
+        '''Redirects to the directions for the listing address'''
+        listing = Listing.objects.get(pk = self.kwargs['pk'])
+        # Google maps link for searching current location to another
+        # quote() parses the addresses to place into a URL
+        return 'https://www.google.com/maps/dir/?api=1&destination=' + quote(listing.address)

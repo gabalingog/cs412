@@ -31,6 +31,8 @@
     </div>
 </div>
 
-<p><a href="{% url 'update_listing' listing.pk %}">Edit listing</a></p>
+<p><a href="{% url 'update_listing' listing.pk %}">Edit</a></p>
+<p><a href="{% url 'delete_listing' listing.pk %}">Delete</a></p>
+<p><a href="{% url 'directions' listing.pk %}">Get Directions</a></p>
 
 {% endblock %}
