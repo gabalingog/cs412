@@ -32,8 +32,10 @@
 </div>
 
 {% if request.user.is_authenticated %}
+{% if listing.poster.user == request.user %}
 <p><a href="{% url 'update_listing' listing.pk %}">Edit</a></p>
 <p><a href="{% url 'delete_listing' listing.pk %}">Delete</a></p>
+{% endif %}
 <p><a href="{% url 'directions' listing.pk %}">Get Directions</a></p>
 {% endif %}
 
@@ -50,7 +52,9 @@
         <div class="detail">{{claim.claimer}}</div>
         <div class="detail">{{ claim.get_status_display }}</div>
         <div class="detail">{{ claim.en_route }}</div>
+        {% if claim.claimer.user == request.user %}
         <div class="detail"><a href="{% url 'update_claim' claim.pk %}">Update</a></div>
+        {% endif %}
     </div>
     {% endfor %}
 </div>

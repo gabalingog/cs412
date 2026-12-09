@@ -103,6 +103,10 @@ class UpdateListingView(ProjectLoginRequiredMixin, UpdateView):
     def get_success_url(self):
         '''Redirect to the page of new listing'''
         return reverse('listing_detail', kwargs={'pk':self.object.pk})
+    
+    def get_queryset(self):
+        '''Only listings by the user can be edited'''
+        return Listing.objects.filter(poster = self.request.user.project_profile)
 
 class DeleteListingView(ProjectLoginRequiredMixin, DeleteView):
     '''Delete an existing listing and its claims'''
@@ -113,6 +117,10 @@ class DeleteListingView(ProjectLoginRequiredMixin, DeleteView):
     def get_success_url(self):
         '''Redirect to listings page after deleting'''
         return reverse('listings')
+    
+    def get_queryset(self):
+        '''Only listings by the user can be deleted'''
+        return Listing.objects.filter(poster = self.request.user.project_profile)
 
 class CreateClaimView(ProjectLoginRequiredMixin, CreateView):
     '''User changes the status and gets the directions to the listing address'''
@@ -155,6 +163,10 @@ class UpdateClaimView(ProjectLoginRequiredMixin, UpdateView):
     def get_success_url(self):
         '''Redirect to the listing detail'''
         return reverse('listing_detail', kwargs={'pk': self.object.listing.pk})
+    
+    def get_queryset(self):
+        '''Only claims by the user can be edited'''
+        return Claim.objects.filter(claimer = self.request.user.project_profile)
     
 class ListingAPIView(generics.ListAPIView):
     '''API returns the listings with map location'''
