@@ -2,7 +2,7 @@ from django import forms
 from .models import *
 
 class CreateListingForm(forms.ModelForm):
-    '''Create a new listing'''
+    '''Create a new listing and/or a new category'''
     class Meta:
         model = Listing
         fields = ['category', 'title', 'description', 'image', 'address']
@@ -24,3 +24,9 @@ class UpdateClaimForm(forms.ModelForm):
     class Meta:
         model = Claim
         fields = ['status']
+
+class CreateCategoryForm(forms.ModelForm):
+    '''Create a new category for items'''
+    class Meta:
+        model = Category
+        fields = ['name']

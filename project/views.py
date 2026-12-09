@@ -177,3 +177,13 @@ class MapView(ProjectLoginRequiredMixin, TemplateView):
         context = super().get_context_data(**kwargs)
         context['categories'] = Category.objects.all() # filter
         return context
+    
+class CreateCategoryView(ProjectLoginRequiredMixin, CreateView):
+    '''Create a new category for a listing'''
+
+    form_class = CreateCategoryForm
+    template_name = 'project/create_category_form.html'
+
+    def get_success_url(self):
+        '''Redirect to the create listing form'''
+        return reverse('create_listing')
