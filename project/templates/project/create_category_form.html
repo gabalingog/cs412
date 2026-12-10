@@ -1,14 +1,23 @@
 {% extends 'project/base.html' %}
 {% block content %}
 
-<h2>New Category</h2>
+<div class="form-page">
+    <div class="form-heading">
+        <span class="eyebrow">Can't find the right category for your item?</span>
+        <h1>Add a new category</h1>
+    </div>
 
-<form method="POST">
-    {% csrf_token %}
-    <table>
-        {{ form.as_table }}
-    </table>
-    <input type="submit" name="submit" value="Submit">
-</form>
+    <form method="POST" class="form-card">
+        {% csrf_token %}
+        <table>
+            {{ form.as_table }}
+        </table>
+
+        <div class="form-actions">
+            <a class="button secondary" href="{% url 'create_listing' %}">Cancel</a>
+            <input type="submit" name="submit" value="Submit" class="button primary">
+        </div>
+    </form>
+</div>
 
 {% endblock %}

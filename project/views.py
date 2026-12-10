@@ -36,6 +36,7 @@ class ListingView(ListView):
     model = Listing
     template_name = 'project/listings.html'
     context_object_name = 'listings'
+    paginate_by = 10
 
     def get_queryset(self):
         available = Listing.objects.filter(status='available')

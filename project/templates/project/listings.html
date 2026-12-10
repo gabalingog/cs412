@@ -1,48 +1,81 @@
 {% extends 'project/base.html' %}
 
 {% block content %}
-<h2>All Listings</h2>
+<section class="page-intro">
+    <div>
+        <span class="eyebrow">Boston University move-out</span>
+        <h1>Find something worth saving <em>today</em></h1>
+    </div>
+    <a class="button primary intro-action" href="{% url 'create_listing' %}">+ Post an item</a>
+</section>
 
-<form action="" method="GET" class="site-form">
-    <select name="category">
-        <option value="">Any category</option>
-        {% for c in categories %}
-        <option value="{{c.pk}}" {% if c.pk|stringformat:"s" == sel_category %}selected{% endif %}>{{ c.name }}</option>
-        {% endfor %}
-    </select>
-    <input type="text" name="q" value="{{sel_q}}" placeholder="Search...">
+<div class="section-header">
+    <h2>Available near campus</h2>
+    <p>{{page_obj.paginator.count}} items available</p>
+</div>
+
+<form action="" method="GET" class="filter-bar">
+    <div class="select-wrap">
+        <select name="category">
+            <option value="">All categories</option>
+            {% for c in categories %}
+            <option value="{{c.pk}}" {% if c.pk|stringformat:"s" == sel_category %}selected{% endif %}>{{ c.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="search-wrap">
+        <input type="text" name="q" value="{{sel_q}}" placeholder="Search free items...">
+    </div>
     <input type="submit" value="Filter">
 </form>
 
-<div class="mc-table">
-    <div class="mc-table-head">
-        <div class="detail">Poster</div>
-        <div class="detail">Category</div>
-        <div class="detail">Title</div>
-        <div class="detail">Description</div>
-        <div class="detail">Image</div>
-        <div class="detail">Pickup Address</div>
-        <div class="detail">Coordinates</div>
-        <div class="detail">Date Posted</div>
-        <div class="detail">Status</div>
-    </div>
-
+<div class="listing-grid">
     {% for listing in listings %}
-    <div class="mc-table-row">
-        <div class="detail">{{listing.poster}}</div>
-        <div class="detail">{{listing.category}}</div>
-        <div class="detail"><a href="{% url 'listing_detail' listing.pk %}">{{listing.title}}</a></div>
-        <div class="detail">{{listing.description}}</div>
-        <div class="detail">
+    <article class="listing-card">
+        <a class="card-image" href="{% url 'listing_detail' listing.pk %}">
             {% if listing.image %}
-            <img src="{{ listing.image.url }}" alt="{{ listing.title }}" width="100">
+            <img src="{{ listing.image.url }}" alt="{{ listing.title }}">
             {% endif %}
+        </a>
+
+        <div class="card-body">
+            <div class="card-meta">
+                <span class="card-category">{{listing.category}}</span>
+                <span class="badge {{listing.status}}"><span></span>{{listing.get_status_display}}</span>
+            </div>
+
+            <h3><a href="{% url 'listing_detail' listing.pk %}">{{listing.title}}</a></h3>
+            <p class="card-description">{{listing.description}}</p>
+
+            <div class="card-address">{{listing.address}}</div>
+
+            <div class="card-footer">
+                <div class="poster-cell">
+                    <span class="avatar">{{listing.poster.first_name|slice:":1"|upper}}{{listing.poster.last_name|slice:":1"|upper}}</span>
+                    <span><small>Posted by</small>{{listing.poster}}</span>
+                </div>
+                <span class="listing-date">{{listing.date_posted|date:"M j, Y"}}</span>
+            </div>
         </div>
-        <div class="detail">{{listing.address}}</div>
-        <div class="detail"><p>{{listing.longitude}}, {{listing.latitude}}</p></div>
-        <div class="detail">{{listing.date_posted}}</div>
-        <div class="detail">{{listing.status}}</div>
-    </div>
+
+        <a class="card-action" href="{% url 'listing_detail' listing.pk %}">View item →</a>
+    </article>
+    {% empty %}
+    <p class="empty-message">No listings found.</p>
     {% endfor %}
 </div>
+
+{% if is_paginated %}
+<nav class="pagination">
+    {% if page_obj.has_previous %}
+    <a class="button secondary" href="?page={{page_obj.previous_page_number}}&category={{sel_category}}&q={{sel_q}}">← Previous</a>
+    {% endif %}
+
+    <span>Page {{page_obj.number}} of {{page_obj.paginator.num_pages}}</span>
+
+    {% if page_obj.has_next %}
+    <a class="button secondary" href="?page={{page_obj.next_page_number}}&category={{sel_category}}&q={{sel_q}}">Next →</a>
+    {% endif %}
+</nav>
+{% endif %}
 {% endblock %}

@@ -27,9 +27,9 @@ Description: Home page of the application -->
                         <li><a href="{% url 'listings' %}">Listings</a></li>
 
                         {% if request.user.is_authenticated %}
-                            <li><a href="{% url 'create_listing' %}">+ Post</a></li>
+                            <li><a href="{% url 'create_listing' %}">Post</a></li>
                             <li><a href="{% url 'map' %}">Map</a></li>
-                            <li><a href="{% url 'user_profile' %}">My Profile</a></li>
+                            <li><a href="{% url 'user_profile' %}">Profile</a></li>
                             <li><a href="{% url 'leaderboard' %}">Leaderboard</a></li>
                         {% else %}
                             <li><a href="{% url 'project_login' %}">Login</a></li>
