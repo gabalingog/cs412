@@ -1,0 +1,14 @@
+{% extends 'project/base.html' %}
+{% block content %}
+
+<h1>Create account</h1>
+
+<form method="POST">
+    {% csrf_token %}
+    {{form.as_p}}
+    <input type="submit" value="Create account">
+</form>
+
+<p>Already have an account? <a href="{% url 'project_login' %}">Log in</a></p>
+
+{% endblock %}

@@ -1,17 +1,23 @@
 {% extends 'project/base.html' %}
 
 {% block content %}
-<h2>Delete listing</h2>
+<div class="form-page narrow">
+    <div class="form-heading">
+        <span class="eyebrow">Careful</span>
+        <h1>Delete listing</h1>
+        <p>You're about to delete {{listing.title}}.</p>
+    </div>
 
-<form method="POST">
-    {% csrf_token %}
-    <p>This cannot be undone. Are you sure you want to delete?</p>
-    <input type="submit" value="Delete">
-</form>
+    <form method="POST" class="form-card">
+        {% csrf_token %}
+        <p class="delete-warning">This cannot be undone. Are you sure you want to delete?</p>
 
-<!-- Cancel, don't delete -->
-<form action="{% url 'listing_detail' listing.pk %}" method="GET">
-    <input type="submit" value="Cancel">
-</form>
-
+        <div class="form-actions">
+            <form action="{% url 'listing_detail' listing.pk %}" method="GET" class="form-cancel">
+                <input type="submit" value="Cancel" class="button secondary">
+            </form>
+            <input type="submit" value="Delete" class="button danger solid">
+        </div>
+    </form>
+</div>
 {% endblock %}

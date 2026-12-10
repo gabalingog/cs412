@@ -8,6 +8,7 @@ from urllib.parse import quote # to parse addresses with spaces
 from rest_framework import generics
 from .serializers import *
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth import login
 
 # Create your views here.
 def coordinates(address):
@@ -159,6 +160,9 @@ class UpdateClaimView(ProjectLoginRequiredMixin, UpdateView):
             listing = form.instance.listing
             listing.status = 'claimed'
             listing.save()
+        elif form.instance.status == 'cancelled':
+            listing.status = 'available'
+            listing.save()
         return super().form_valid(form) # saves the claim
     
     def get_success_url(self):
@@ -250,3 +254,22 @@ class HomeView(TemplateView):
         context['available'] = Listing.objects.filter(status='available').count()
         context['student_count'] = Profile.objects.count()
         return context
+
+class CreateAccountView(CreateView):
+    '''Create a new user and its profile, then login the user'''
+    form_class = CreateAccountForm
+    template_name = 'project/create_account_form.html'
+
+    def form_valid(self, form):
+        response =  super().form_valid(form)
+        Profile.objects.create( # creates a profile with the credentials
+            user = self.object,
+            first_name=form.cleaned_data['first_name'],
+            last_name=form.cleaned_data['last_name'],
+            email=form.cleaned_data['email'],
+        )
+        login(self.request, self.object) # login user
+        return response
+
+    def get_success_url(self):
+        return reverse('home')

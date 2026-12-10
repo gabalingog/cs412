@@ -1,47 +1,77 @@
 {% extends 'project/base.html' %}
 
 {% block content %}
-<h1>Leaderboard</h1>
-
-<h2>Top Posters</h2>
-<div class="mc-table">
-    <div class="mc-table-head">
-        <div class="detail">Rank</div>
-        <div class="detail">Name</div>
-        <div class="detail">Listings Posted</div>
-    </div>
-
-    {% for p in top_posters %}
-    <div class="mc-table-row">
-        <div class="detail">{{forloop.counter}}</div>
-        <div class="detail">{{p.profile.first_name}} {{p.profile.last_name}}</div>
-        <div class="detail">{{p.total}}</div>
-    </div>
-    {% empty %}
-    <div class="mc-table-row">
-        <div class="detail">No posts yet.</div>
-    </div>
-    {% endfor %}
+<div class="center-intro">
+    <span class="eyebrow">Community champions</span>
+    <h1>Good neighbors, great impact.</h1>
+    <p>A little friendly competition for the students helping the most items find a second home.</p>
 </div>
 
-<h2>Top Claimers</h2>
-<div class="mc-table">
-    <div class="mc-table-head">
-        <div class="detail">Rank</div>
-        <div class="detail">Name</div>
-        <div class="detail">Items Claimed</div>
+<div class="leader-grid">
+    <div class="leader-card">
+        <div class="leader-title">
+            <div class="leader-icon"></div>
+            <div>
+                <h2>Top Posters</h2>
+                <p>Most items shared</p>
+            </div>
+        </div>
+
+        <div class="mc-table leader-table">
+            <div class="mc-table-head">
+                <div class="detail">Rank</div>
+                <div class="detail">Name</div>
+                <div class="detail">Count</div>
+            </div>
+
+            {% for p in top_posters %}
+            <div class="mc-table-row {% if forloop.first %}winner{% endif %}">
+                <div class="detail"><span class="rank">{{forloop.counter}}</span></div>
+                <div class="detail claimer-cell">
+                    <span class="avatar">{{p.profile.first_name|slice:":1"|upper}}{{p.profile.last_name|slice:":1"|upper}}</span>
+                    {{p.profile.first_name}} {{p.profile.last_name}}
+                </div>
+                <div class="detail">{{p.total}}</div>
+            </div>
+            {% empty %}
+            <div class="mc-table-row">
+                <div class="detail">No posts yet.</div>
+            </div>
+            {% endfor %}
+        </div>
     </div>
 
-    {% for p in top_claimers %}
-    <div class="mc-table-row">
-        <div class="detail">{{forloop.counter}}</div>
-        <div class="detail">{{p.profile.first_name}} {{p.profile.last_name}}</div>
-        <div class="detail">{{p.total}}</div>
+    <div class="leader-card">
+        <div class="leader-title">
+            <div class="leader-icon"></div>
+            <div>
+                <h2>Top Claimers</h2>
+                <p>Most items picked up</p>
+            </div>
+        </div>
+
+        <div class="mc-table leader-table">
+            <div class="mc-table-head">
+                <div class="detail">Rank</div>
+                <div class="detail">Name</div>
+                <div class="detail">Count</div>
+            </div>
+
+            {% for p in top_claimers %}
+            <div class="mc-table-row {% if forloop.first %}winner{% endif %}">
+                <div class="detail"><span class="rank">{{forloop.counter}}</span></div>
+                <div class="detail claimer-cell">
+                    <span class="avatar">{{p.profile.first_name|slice:":1"|upper}}{{p.profile.last_name|slice:":1"|upper}}</span>
+                    {{p.profile.first_name}} {{p.profile.last_name}}
+                </div>
+                <div class="detail">{{p.total}}</div>
+            </div>
+            {% empty %}
+            <div class="mc-table-row">
+                <div class="detail">No claimed items yet.</div>
+            </div>
+            {% endfor %}
+        </div>
     </div>
-    {% empty %}
-    <div class="mc-table-row">
-        <div class="detail">No claimed items yet.</div>
-    </div>
-    {% endfor %}
 </div>
 {% endblock %}

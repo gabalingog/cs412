@@ -1,14 +1,26 @@
 {% extends 'project/base.html' %}
 
 {% block content %}
-<h2>Directions to {{listing.title}}</h2>
+<div class="form-page narrow">
+    <div class="form-heading">
+        <span class="eyebrow">Ready to go?</span>
+        <h1>Directions to {{listing.title}}</h1>
+        <p>We'll open the directions for you.</p>
+    </div>
 
-<form method="POST">
-    {% csrf_token %}
-    <!-- <table>
-        {{form.as_table}}
-    </table> -->
-    <input type="submit" name="submit" value="Go">
-</form>
+    <form method="POST" class="form-card">
+        {% csrf_token %}
+        <!-- <table>
+            {{form.as_table}}
+        </table> -->
 
+        <div class="card-address">{{listing.address}}</div>
+
+        <div class="form-actions">
+            <a class="button secondary" href="{% url 'listing_detail' listing.pk %}">Back to listing</a>
+            <a class="button secondary" href="{% url 'listing_detail' listing.pk %}">Cancel</a>
+            <input type="submit" name="submit" value="Go" class="button primary">
+        </div>
+    </form>
+</div>
 {% endblock %}

@@ -9,11 +9,11 @@
 
     <form method="POST" enctype="multipart/form-data" class="form-card">
         {% csrf_token %}
+        <p class="form-note">Don't see your category? <a href="{% url 'create_category' %}">Add a new category</a></p>
+        <br>
         <table>
             {{form.as_table}}
         </table>
-
-        <p class="form-note">Don't see your category? <a href="{% url 'create_category' %}">Add a new category</a></p>
 
         <div class="form-actions">
             <a class="button secondary" href="{% url 'listings' %}">Cancel</a>

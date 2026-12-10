@@ -18,4 +18,5 @@ urlpatterns = [
     path('category/create', CreateCategoryView.as_view(), name='create_category'),
     path('profile', ProfileView.as_view(), name='user_profile'),
     path('leaderboard', LeaderboardView.as_view(), name='leaderboard'),
+    path('create_account/', CreateAccountView.as_view(), name='create_account'),
 ]

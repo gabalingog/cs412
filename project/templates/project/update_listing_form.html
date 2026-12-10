@@ -1,19 +1,25 @@
 {% extends 'project/base.html' %}
 
 {% block content %}
-<h2>Update listing</h2>
+<div class="form-page">
+    <div class="form-heading">
+        <span class="eyebrow">Your listing</span>
+        <h1>Update listing</h1>
+        <p>Edit the details for {{listing.title}}.</p>
+    </div>
 
-<form action="{% url 'update_listing' listing.pk %}" method="POST" enctype="multipart/form-data">
-    {% csrf_token %}
-    <table>
-        {{form.as_table}}
-    </table>
-    <input type="submit" name="submit" value="Update">
-</form>
+    <form action="{% url 'update_listing' listing.pk %}" method="POST" enctype="multipart/form-data" class="form-card">
+        {% csrf_token %}
+        <table>
+            {{form.as_table}}
+        </table>
 
-<!-- Cancel, don't update -->
-<form action="{% url 'listing_detail' listing.pk %}" method="GET">
-    <input type="submit" value="Cancel">
-</form>
-
+        <div class="form-actions">
+            <form action="{% url 'listing_detail' listing.pk %}" method="GET" class="form-cancel">
+                <input type="submit" value="Cancel" class="button secondary">
+            </form>
+            <input type="submit" name="submit" value="Update" class="button primary">
+        </div>
+    </form>
+</div>
 {% endblock %}

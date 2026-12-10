@@ -1,5 +1,6 @@
 from django import forms
 from .models import *
+from django.contrib.auth.forms import UserCreationForm
 
 class CreateListingForm(forms.ModelForm):
     '''Create a new listing and/or a new category'''
@@ -30,3 +31,11 @@ class CreateCategoryForm(forms.ModelForm):
     class Meta:
         model = Category
         fields = ['name']
+
+class CreateAccountForm(UserCreationForm):
+    '''Create a new account for the website'''
+    first_name = forms.CharField()
+    last_name = forms.CharField()
+    email = forms.EmailField(required=False)
+
+    field_order = ['first_name', 'last_name', 'email', 'username', 'password1', 'password2']

@@ -1,21 +1,27 @@
 {% extends 'project/base.html' %}
 
 {% block content %}
+<div class="form-page narrow">
+    <div class="form-heading">
+        <span class="eyebrow">Welcome back</span>
+        <h1>Log in</h1>
+        <p>Log in to post items, claim pickups and see the map.</p>
+    </div>
 
-<h2>Login</h2>
+    <form action="{% url 'project_login' %}" method="POST" class="form-card login-form">
+        {% csrf_token %}
+        {{form.as_p}}
 
-<form action="{% url 'project_login' %}" method="POST">
-    {% csrf_token %}
-    {{form.as_p}}
+        <input type="submit" value="Login" class="button primary login-submit">
 
-    <input type="submit" value="Login">
+        {% if request.GET.next %} 
+        <input type="hidden" name="next" value="{{ request.GET.next }}">
+        {% else %}
+        <!-- defaults to all listings page -->
+        <input type="hidden" name="next" value="{% url 'listings' %}">
+        {% endif %}
+    </form>
 
-    {% if request.GET.next %} 
-    <input type="hidden" name="next" value="{{ request.GET.next }}">
-    {% else %}
-    <!-- defaults to all listings page -->
-    <input type="hidden" name="next" value="{% url 'listings' %}">
-    {% endif %}
-</form>
-
+    <p class="form-switch">New here? <a href="{% url 'create_account' %}">Create an account</a></p>
+</div>
 {% endblock %}
