@@ -50,7 +50,11 @@
             </div>
 
             {% if request.user.is_authenticated %}
-            <a class="button primary directions" href="{% url 'directions' listing.pk %}">Get Directions</a>
+                {% if already_on_the_way %}
+                <p class="directions-note">You're already on your way to this item.</p>
+                {% else %}
+                <a class="button primary directions" href="{% url 'directions' listing.pk %}">Get Directions</a>
+                {% endif %}
 
             {% if listing.poster.user == request.user %}
             <div class="owner-actions">

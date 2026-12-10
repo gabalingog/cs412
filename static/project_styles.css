@@ -1579,3 +1579,14 @@ h1 {
     color: var(--scarlet);
     font-weight: 700;
   }
+
+  .directions-note {
+    margin-top: 12px;
+    padding: 13px 16px;
+    border-radius: var(--radius-md);
+    background: var(--green-bg);
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+  }

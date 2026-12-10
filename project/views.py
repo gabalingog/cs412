@@ -73,6 +73,12 @@ class ListingDetailView(DetailView):
         context['claims'] = Claim.objects.filter(listing=self.object)
         # count the 'on the way' status
         context['on_the_way'] = Claim.objects.filter(listing=self.object, status='on the way').count()
+        context['already_on_the_way'] = False
+        # prevents users from "claiming" an item more than once
+        if self.request.user.is_authenticated:
+            mine = Claim.objects.filter(listing = self.object, claimer = self.request.user.project_profile, status = 'on the way')
+            if mine.count() > 0:
+                context['already_on_the_way'] = True
         return context
 
 class CreateListingView(ProjectLoginRequiredMixin, CreateView):
