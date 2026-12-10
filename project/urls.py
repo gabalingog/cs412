@@ -16,4 +16,5 @@ urlpatterns = [
     path('login/', auth_views.LoginView.as_view(template_name='project/login.html'), name='project_login'),
     path('logout/', auth_views.LogoutView.as_view(next_page='listings'), name='project_logout'),
     path('category/create', CreateCategoryView.as_view(), name='create_category'),
+    path('profile', ProfileView.as_view(), name='user_profile'),
 ]

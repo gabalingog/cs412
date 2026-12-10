@@ -199,3 +199,15 @@ class CreateCategoryView(ProjectLoginRequiredMixin, CreateView):
     def get_success_url(self):
         '''Redirect to the create listing form'''
         return reverse('create_listing')
+
+class ProfileView(ProjectLoginRequiredMixin, TemplateView):
+    '''Profile section for the user with listings and claims'''
+    template_name = 'project/profile.html'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        profile = self.request.user.project_profile
+        context['profile'] = profile
+        context['user_listings'] = Listing.objects.filter(poster = profile)
+        context['user_claims'] = Claim.objects.filter(claimer = profile)
+        return context

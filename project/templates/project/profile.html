@@ -1,0 +1,55 @@
+{% extends 'project/base.html' %}
+
+{% block content %}
+<h1>{{profile.first_name}} {{profile.last_name}}</h1>
+
+<h2>My Listings</h2>
+<div class="mc-table">
+    <div class="mc-table-head">
+        <div class="detail">Title</div>
+        <div class="detail">Category</div>
+        <div class="detail">Pickup Address</div>
+        <div class="detail">Date Posted</div>
+        <div class="detail">Status</div>
+    </div>
+
+    {% for listing in user_listings %}
+    <div class="mc-table-row">
+        <div class="detail"><a href="{% url 'listing_detail' listing.pk %}">{{listing.title}}</a></div>
+        <div class="detail">{{listing.category}}</div>
+        <div class="detail">{{listing.address}}</div>
+        <div class="detail">{{listing.date_posted}}</div>
+        <div class="detail">{{listing.get_status_display}}</div>
+    </div>
+    {% empty %}
+    <div class="mc-table-row">
+        <div class="detail">You haven't posted anything yet.</div>
+    </div>
+    {% endfor %}
+</div>
+
+<h2>My Claims</h2>
+<div class="mc-table">
+    <div class="mc-table-head">
+        <div class="detail">Listing</div>
+        <div class="detail">Pickup Address</div>
+        <div class="detail">En Route</div>
+        <div class="detail">Status</div>
+        <div class="detail">Update</div>
+    </div>
+
+    {% for claim in user_claims %}
+    <div class="mc-table-row">
+        <div class="detail"><a href="{% url 'listing_detail' claim.listing.pk %}">{{claim.listing.title}}</a></div>
+        <div class="detail">{{claim.listing.address}}</div>
+        <div class="detail">{{claim.en_route}}</div>
+        <div class="detail">{{claim.get_status_display}}</div>
+        <div class="detail"><a href="{% url 'update_claim' claim.pk %}">Update</a></div>
+    </div>
+    {% empty %}
+    <div class="mc-table-row">
+        <div class="detail">You haven't claimed anything yet.</div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
