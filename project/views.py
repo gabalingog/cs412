@@ -156,6 +156,7 @@ class UpdateClaimView(ProjectLoginRequiredMixin, UpdateView):
 
     def form_valid(self, form):
         '''Updates also the listing if successful claim; listing unavailable'''
+        listing = form.instance.listing
         if form.instance.status == 'claimed':
             listing = form.instance.listing
             listing.status = 'claimed'
@@ -247,7 +248,6 @@ class HomeView(TemplateView):
     template_name = 'project/home.html'
 
     def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
         context = super().get_context_data(**kwargs)
         context['latest'] = Listing.objects.filter(status='available').order_by('-date_posted')[:3]
         context['claimed'] = Listing.objects.filter(status='claimed').count()
