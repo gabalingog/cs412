@@ -14,7 +14,7 @@ urlpatterns = [
     path('api/listings', ListingAPIView.as_view(), name='api_listings'),
     path('map', MapView.as_view(), name='map'),
     path('login/', auth_views.LoginView.as_view(template_name='project/login.html'), name='project_login'),
-    path('logout/', auth_views.LogoutView.as_view(next_page='listings'), name='project_logout'),
+    path('logout/', auth_views.LogoutView.as_view(next_page='home'), name='project_logout'),
     path('category/create', CreateCategoryView.as_view(), name='create_category'),
     path('profile', ProfileView.as_view(), name='user_profile'),
     path('leaderboard', LeaderboardView.as_view(), name='leaderboard'),

@@ -18,7 +18,7 @@
         <input type="hidden" name="next" value="{{ request.GET.next }}">
         {% else %}
         <!-- defaults to all listings page -->
-        <input type="hidden" name="next" value="{% url 'listings' %}">
+        <input type="hidden" name="next" value="{% url 'home' %}">
         {% endif %}
     </form>
 

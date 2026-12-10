@@ -1503,3 +1503,79 @@ h1 {
     min-height: 47px;
     margin-top: 10px;
   }
+
+  .login-form p {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+.login-form label {
+  font-size: 13px;
+  font-weight: 700;
+}
+.login-form .helptext {
+  display: block;
+  margin-top: 2px;
+  color: #888;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.login-form .helptext ul {
+  margin: 4px 0 0;
+  padding-left: 16px;
+}
+.login-submit {
+  width: 100%;
+  min-height: 47px;
+  margin-top: 10px;
+}
+
+.form-switch {
+  text-align: center;
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.form-switch a {
+  color: var(--scarlet);
+  font-weight: 700;
+}
+
+.login-form p {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 12px;
+  }
+  .login-form label {
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .login-form .helptext {
+    display: block;
+    margin-top: 2px;
+    color: #888;
+    font-size: 11px;
+    line-height: 1.5;
+  }
+  .login-form .helptext ul {
+    margin: 4px 0 0;
+    padding-left: 16px;
+  }
+  .login-submit {
+    width: 100%;
+    min-height: 47px;
+    margin-top: 10px;
+  }
+  
+  .form-switch {
+    text-align: center;
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .form-switch a {
+    color: var(--scarlet);
+    font-weight: 700;
+  }

@@ -1,14 +1,20 @@
 {% extends 'project/base.html' %}
 {% block content %}
 
-<h1>Create account</h1>
+<div class="form-page narrow">
+    <div class="form-heading">
+        <span class="eyebrow">Join the community</span>
+        <h1>Create account</h1>
+        <p>Post your items and claim what other students are giving away.</p>
+    </div>
 
-<form method="POST">
-    {% csrf_token %}
-    {{form.as_p}}
-    <input type="submit" value="Create account">
-</form>
+    <form method="POST" class="form-card login-form">
+        {% csrf_token %}
+        {{form.as_p}}
+        <input type="submit" value="Create account" class="button primary login-submit">
+    </form>
 
-<p>Already have an account? <a href="{% url 'project_login' %}">Log in</a></p>
+    <p class="form-switch">Already have an account? <a href="{% url 'project_login' %}">Log in</a></p>
+</div>
 
 {% endblock %}
