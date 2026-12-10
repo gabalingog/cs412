@@ -1,0 +1,47 @@
+{% extends 'project/base.html' %}
+
+{% block content %}
+<h1>Leaderboard</h1>
+
+<h2>Top Posters</h2>
+<div class="mc-table">
+    <div class="mc-table-head">
+        <div class="detail">Rank</div>
+        <div class="detail">Name</div>
+        <div class="detail">Listings Posted</div>
+    </div>
+
+    {% for p in top_posters %}
+    <div class="mc-table-row">
+        <div class="detail">{{forloop.counter}}</div>
+        <div class="detail">{{p.profile.first_name}} {{p.profile.last_name}}</div>
+        <div class="detail">{{p.total}}</div>
+    </div>
+    {% empty %}
+    <div class="mc-table-row">
+        <div class="detail">No posts yet.</div>
+    </div>
+    {% endfor %}
+</div>
+
+<h2>Top Claimers</h2>
+<div class="mc-table">
+    <div class="mc-table-head">
+        <div class="detail">Rank</div>
+        <div class="detail">Name</div>
+        <div class="detail">Items Claimed</div>
+    </div>
+
+    {% for p in top_claimers %}
+    <div class="mc-table-row">
+        <div class="detail">{{forloop.counter}}</div>
+        <div class="detail">{{p.profile.first_name}} {{p.profile.last_name}}</div>
+        <div class="detail">{{p.total}}</div>
+    </div>
+    {% empty %}
+    <div class="mc-table-row">
+        <div class="detail">No claimed items yet.</div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

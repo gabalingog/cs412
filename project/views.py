@@ -211,3 +211,28 @@ class ProfileView(ProjectLoginRequiredMixin, TemplateView):
         context['user_listings'] = Listing.objects.filter(poster = profile)
         context['user_claims'] = Claim.objects.filter(claimer = profile)
         return context
+
+class LeaderboardView(ProjectLoginRequiredMixin, TemplateView):
+    '''Leaderboard of top posters and top claimers report'''
+    template_name = 'project/leaderboard.html'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        posters = []
+        claimers = []
+
+        for profile in Profile.objects.all():
+            posted = Listing.objects.filter(poster = profile).count()
+            claimed = Claim.objects.filter(claimer = profile, status = 'claimed').count()
+            if posted > 0: # skip people who don't have any
+                posters.append({'profile': profile, 'total': posted})
+            if claimed > 0:
+                claimers.append({'profile': profile, 'total': claimed})
+        
+        # sort descending order
+        posters.sort(key=lambda x: x['total'], reverse=True)
+        claimers.sort(key=lambda x: x['total'], reverse=True)
+        # top 5
+        context['top_posters'] = posters[:5]
+        context['top_claimers'] = claimers[:5]
+        return context

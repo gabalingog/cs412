@@ -17,6 +17,7 @@
                         <li><a href="{% url 'user_profile' %}">Profile</a></li>
                         <li><a href="{% url 'create_listing' %}">Post</a></li>
                         <li><a href="{% url 'map' %}">Map</a></li>
+                        <li><a href="{% url 'leaderboard' %}">Leaderboard</a></li>
                         <li>
                             <form action="{% url 'project_logout' %}" method="POST">
                                 {% csrf_token %}
