@@ -236,3 +236,16 @@ class LeaderboardView(ProjectLoginRequiredMixin, TemplateView):
         context['top_posters'] = posters[:5]
         context['top_claimers'] = claimers[:5]
         return context
+
+class HomeView(TemplateView):
+    '''Homepage of the application'''
+    template_name = 'project/home.html'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context = super().get_context_data(**kwargs)
+        context['latest'] = Listing.objects.filter(status='available').order_by('-date_posted')[:3]
+        context['claimed'] = Listing.objects.filter(status='claimed').count()
+        context['available'] = Listing.objects.filter(status='available').count()
+        context['student_count'] = Profile.objects.count()
+        return context

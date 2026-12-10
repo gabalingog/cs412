@@ -1,0 +1,105 @@
+{% extends 'project/base.html' %}
+
+{% block content %}
+
+<section class="home-hero">
+    <div class="home-hero-copy">
+        <span class="eyebrow">BU's free move-out marketplace</span>
+        <h1>Where <em>nothing</em> goes <br>to waste</h1>
+        <p>Find furniture, kitchen gear, and dorm essentials that BU students are giving away nearby. Free to post, free to claim.</p>
+
+        <div class="hero-actions">
+            <a class="button primary" href="{% url 'listings' %}">Browse items →</a>
+            <a class="button secondary" href="{% url 'create_listing' %}">+ Post an item</a>
+        </div>
+    </div>
+</section>
+
+<section class="impact-strip">
+    <div><strong>{{claimed}}</strong><span>items claimed</span></div>
+    <div><strong>{{available}}</strong><span>available now</span></div>
+    <a href="{% url 'leaderboard' %}">Meet our top neighbors →</a>
+</section>
+
+<section class="home-section">
+    <div class="home-section-heading">
+        <div>
+            <span class="eyebrow">Simple by design</span>
+            <h2>See it. Go for it. Claim it.</h2>
+        </div>
+        <p>No selling, no bidding, no complicated handoffs. Just useful things finding a new home.</p>
+    </div>
+
+    <div class="steps-grid">
+        <div class="step-card">
+            <span class="step-number">01</span>
+            <div class="step-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            </div>
+            <h3>Spot something</h3>
+            <p>Browse free items near campus or see what's closest to you on the map.</p>
+        </div>
+
+        <div class="step-card">
+            <span class="step-number">02</span>
+            <div class="step-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h6a4 4 0 0 0 0-8h-4a4 4 0 0 1 0-8h6"/></svg>
+            </div>
+            <h3>Say you're going</h3>
+            <p>Claim the item so the poster and other students know you're on your way.</p>
+        </div>
+
+        <div class="step-card">
+            <span class="step-number">03</span>
+            <div class="step-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            </div>
+            <h3>Pick it up</h3>
+            <p>Follow the directions, grab your find, and give it a well-earned second life.</p>
+        </div>
+    </div>
+</section>
+
+<section class="home-section">
+    <div class="home-section-heading compact">
+        <div>
+            <span class="eyebrow">Fresh finds</span>
+            <h2>Just posted near campus</h2>
+        </div>
+        <a class="text-link" href="{% url 'listings' %}">View all listings →</a>
+    </div>
+
+    <div class="featured-grid">
+        {% for l in latest %}
+        <a class="featured-card" href="{% url 'listing_detail' l.pk %}">
+            <div class="item-art"><img src="{{l.image.url}}" alt="{{l.title}}"></div>
+            <div>
+                <div class="featured-meta">
+                    <span>{{l.category}}</span>
+                    <span class="badge available"><span></span>{{l.get_status_display}}</span>
+                </div>
+                <h3>{{l.title}}</h3>
+                <p>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    {{l.address}}
+                </p>
+            </div>
+        </a>
+        {% empty %}
+        <p>Nothing posted yet.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="home-cta">
+    <div class="cta-pin">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+    </div>
+    <div>
+        <span class="eyebrow">Moving out?</span>
+        <h2>We'll take things off your hands.</h2>
+    </div>
+    <a class="button cta-button" href="{% url 'create_listing' %}">Post something free →</a>
+</section>
+
+{% endblock %}

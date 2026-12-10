@@ -3,7 +3,7 @@ from .views import *
 from django.contrib.auth import views as auth_views
 
 urlpatterns = [
-    path('', ListingView.as_view(), name='listings'),
+    path('', HomeView.as_view(), name='home'),
     path('listings', ListingView.as_view(), name='listings'),
     path('listing/<int:pk>', ListingDetailView.as_view(), name='listing_detail'),
     path('listing/create_listing', CreateListingView.as_view(), name='create_listing'),
