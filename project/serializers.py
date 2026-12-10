@@ -1,3 +1,7 @@
+# File: project/serializers.py
+# Author: Gab Alingog (galingog@bu.edu), 12/09/2026
+# Description: Converts listings into JSON for the map API
+
 from rest_framework import serializers
 from .models import *
 

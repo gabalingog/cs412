@@ -1,3 +1,7 @@
+# File: project/urls.py
+# Author: Gab Alingog (galingog@bu.edu), 12/09/2026
+# Description: URL patterns for website navigation
+
 from django.urls import path
 from .views import *
 from django.contrib.auth import views as auth_views

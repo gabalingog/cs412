@@ -1,6 +1,10 @@
-{% extends 'project/base.html' %}
+<!-- File: project/templates/project/login.html
+Author: Gab Alingog (galingog@bu.edu), 12/09/2026
+Description: Login to application -->
 
+{% extends 'project/base.html' %}
 {% block content %}
+
 <div class="form-page narrow">
     <div class="form-heading">
         <span class="eyebrow">Welcome back</span>
@@ -17,7 +21,7 @@
         {% if request.GET.next %} 
         <input type="hidden" name="next" value="{{ request.GET.next }}">
         {% else %}
-        <!-- defaults to all listings page -->
+        <!-- defaults to home page -->
         <input type="hidden" name="next" value="{% url 'home' %}">
         {% endif %}
     </form>

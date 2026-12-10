@@ -1,6 +1,10 @@
-{% extends 'project/base.html' %}
+<!-- File: project/templates/project/profile.html
+Author: Gab Alingog (galingog@bu.edu), 12/09/2026
+Description: Profile of logged in user, has listings and claims -->
 
+{% extends 'project/base.html' %}
 {% block content %}
+
 <div class="profile-hero">
     <div class="profile-avatar">{{request.user.project_profile.first_name|slice:":1"|upper}}{{request.user.project_profile.last_name|slice:":1"|upper}}</div>    <div>
         <span class="eyebrow">My profile</span>
@@ -26,6 +30,7 @@
             <div class="detail"></div>
         </div>
 
+        <!-- Details per listing -->
         {% for listing in user_listings %}
         <div class="mc-table-row">
             <div class="detail profile-item">

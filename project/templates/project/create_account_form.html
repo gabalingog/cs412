@@ -1,3 +1,7 @@
+<!-- File: project/templates/project/create_account_form.html
+Author: Gab Alingog (galingog@bu.edu), 12/09/2026
+Description: Create an account for the website -->
+
 {% extends 'project/base.html' %}
 {% block content %}
 
@@ -8,6 +12,7 @@
         <p>Post your items and claim what other students are giving away.</p>
     </div>
 
+    <!-- Form to fill out -->
     <form method="POST" class="form-card login-form">
         {% csrf_token %}
         {{form.as_p}}

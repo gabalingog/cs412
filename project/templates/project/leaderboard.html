@@ -1,6 +1,10 @@
-{% extends 'project/base.html' %}
+<!-- File: project/templates/project/leaderboard.html
+Author: Gab Alingog (galingog@bu.edu), 12/09/2026
+Description: Breakdown of top posters and top claimers of the website data -->
 
+{% extends 'project/base.html' %}
 {% block content %}
+
 <div class="center-intro">
     <span class="eyebrow">Community champions</span>
     <h1>Good neighbors, great impact.</h1>
@@ -24,6 +28,7 @@
                 <div class="detail">Count</div>
             </div>
 
+            <!-- Details of the top 5 -->
             {% for p in top_posters %}
             <div class="mc-table-row {% if forloop.first %}winner{% endif %}">
                 <div class="detail"><span class="rank">{{forloop.counter}}</span></div>
@@ -57,6 +62,7 @@
                 <div class="detail">Count</div>
             </div>
 
+            <!-- Details of top 5 -->
             {% for p in top_claimers %}
             <div class="mc-table-row {% if forloop.first %}winner{% endif %}">
                 <div class="detail"><span class="rank">{{forloop.counter}}</span></div>

@@ -1,6 +1,10 @@
-{% extends 'project/base.html' %}
+<!-- File: project/templates/project/listing_detail.html
+Author: Gab Alingog (galingog@bu.edu), 12/09/2026
+Description: Details of one posted listing -->
 
+{% extends 'project/base.html' %}
 {% block content %}
+
 <div class="detail-page">
     <a class="back-link" href="{% url 'listings' %}">← Back to listings</a>
 
@@ -44,31 +48,36 @@
                 </div>
             </dl>
 
+            <!-- Button to start a claim -->
             <div class="claim-callout">
                 <strong>On the way: {{on_the_way}} {{on_the_way|pluralize:"person,people"}}</strong>
                 <small>Let others know you're going to pick it up.</small>
             </div>
 
             {% if request.user.is_authenticated %}
-                {% if already_on_the_way %}
+                {% if already_on_the_way %} 
+                <!-- To stop users from claiming an item twice -->
                 <p class="directions-note">You're already on your way to this item.</p>
-                {% else %}
-                <a class="button primary directions" href="{% url 'directions' listing.pk %}">Get Directions</a>
                 {% endif %}
-
-            {% if listing.poster.user == request.user %}
-            <div class="owner-actions">
-                <span>You posted this item</span>
-                <div>
-                    <a class="button secondary" href="{% url 'update_listing' listing.pk %}">Edit</a>
-                    <a class="button secondary danger" href="{% url 'delete_listing' listing.pk %}">Delete</a>
-                </div>
-            </div>
-            {% endif %}
+                <!-- Also can't claim an item if you posted it, can update or delete -->
+                {% if listing.poster.user == request.user %}
+                    <div class="owner-actions">
+                        <span>You posted this item</span>
+                        <div>
+                            <a class="button secondary" href="{% url 'update_listing' listing.pk %}">Edit</a>
+                            <a class="button secondary danger" href="{% url 'delete_listing' listing.pk %}">Delete</a>
+                        </div>
+                    </div>
+                {% endif %}
+                {% if listing.poster.user != request.user and not already_on_the_way and listing.status == 'available'  %}
+                <!-- Only can claim an item if it's not your item, you're not on the way, and item is available -->
+                    <a class="button primary directions" href="{% url 'directions' listing.pk %}">Get Directions</a>
+                {% endif %}
             {% endif %}
         </div>
     </div>
 
+    <!-- Claims section -->
     <section class="claims-section">
         <div class="section-header">
             <h2>Claims</h2>
@@ -90,7 +99,8 @@
                 </div>
                 <div class="detail"><span class="badge {{claim.status|slugify}}"><span></span>{{ claim.get_status_display }}</span></div>
                 <div class="detail">{{ claim.en_route }}</div>
-                {% if claim.claimer.user == request.user %}
+                <!-- Update your claim -->
+                {% if claim.claimer.user == request.user and claim.status != 'claimed' %}
                 <div class="detail"><a class="text-link" href="{% url 'update_claim' claim.pk %}">Update</a></div>
                 {% endif %}
             </div>

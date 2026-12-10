@@ -1,6 +1,10 @@
-{% extends 'project/base.html' %}
+<!-- File: project/templates/project/create_claim_form.html
+Author: Gab Alingog (galingog@bu.edu), 12/09/2026
+Description: Gives user the direction to the item, meaning a claim is made -->
 
+{% extends 'project/base.html' %}
 {% block content %}
+
 <div class="form-page narrow">
     <div class="form-heading">
         <span class="eyebrow">Ready to go?</span>
@@ -8,6 +12,7 @@
         <p>We'll open the directions for you.</p>
     </div>
 
+    <!-- Claim is made by pressing "Go" -->
     <form method="POST" class="form-card">
         {% csrf_token %}
         <!-- <table>

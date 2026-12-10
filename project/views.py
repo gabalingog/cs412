@@ -1,3 +1,7 @@
+# File: project/views.py
+# Author: Gab Alingog (galingog@bu.edu), 12/09/2026
+# Description: Views for the application pages and API
+
 from django.shortcuts import render
 from django.views.generic import TemplateView, ListView, DetailView, CreateView, UpdateView, DeleteView
 from .models import *
@@ -31,9 +35,11 @@ class ProjectLoginRequiredMixin(LoginRequiredMixin):
     '''Restricts pages to only logged in users, redirects guests to login page'''
 
     def get_login_url(self):
+        '''Redirects back to the login page if user isn't logged in'''
         return reverse('project_login')
 
 class ListingView(ListView):
+    '''Displays all the available listings'''
     model = Listing
     template_name = 'project/listings.html'
     context_object_name = 'listings'
@@ -63,6 +69,7 @@ class ListingView(ListView):
         return context
 
 class ListingDetailView(DetailView):
+    '''Displays the details of one listing'''
     model = Listing
     template_name = 'project/listing_detail.html'
     context_object_name = 'listing'
@@ -89,6 +96,7 @@ class CreateListingView(ProjectLoginRequiredMixin, CreateView):
     def form_valid(self, form):
         '''Converts the user inputted address into coordinates for the map'''
         form.instance.poster = self.request.user.project_profile
+        # Creates the latitude and longitude from the inputted address using OpenStreetMap
         form.instance.latitude, form.instance.longitude = coordinates(form.instance.address)
         return super().form_valid(form) # saves
     
@@ -161,7 +169,7 @@ class UpdateClaimView(ProjectLoginRequiredMixin, UpdateView):
     template_name = 'project/update_claim_form.html'
 
     def form_valid(self, form):
-        '''Updates also the listing if successful claim; listing unavailable'''
+        '''Updates also the listing if successful claim; listing unavailable and vice versa if cancelled'''
         listing = form.instance.listing
         if form.instance.status == 'claimed':
             listing = form.instance.listing
@@ -198,13 +206,13 @@ class MapView(ProjectLoginRequiredMixin, TemplateView):
     template_name = 'project/map.html'
     
     def get_context_data(self, **kwargs):
+        '''Filters the data for a specific category'''
         context = super().get_context_data(**kwargs)
         context['categories'] = Category.objects.all() # filter
         return context
     
 class CreateCategoryView(ProjectLoginRequiredMixin, CreateView):
     '''Create a new category for a listing'''
-
     form_class = CreateCategoryForm
     template_name = 'project/create_category_form.html'
 
@@ -217,6 +225,7 @@ class ProfileView(ProjectLoginRequiredMixin, TemplateView):
     template_name = 'project/profile.html'
 
     def get_context_data(self, **kwargs):
+        '''Data that is associated to the profile'''
         context = super().get_context_data(**kwargs)
         profile = self.request.user.project_profile
         context['profile'] = profile
@@ -254,11 +263,11 @@ class HomeView(TemplateView):
     template_name = 'project/home.html'
 
     def get_context_data(self, **kwargs):
+        '''Breakdown statistics of the website data'''
         context = super().get_context_data(**kwargs)
         context['latest'] = Listing.objects.filter(status='available').order_by('-date_posted')[:3]
         context['claimed'] = Listing.objects.filter(status='claimed').count()
         context['available'] = Listing.objects.filter(status='available').count()
-        context['student_count'] = Profile.objects.count()
         return context
 
 class CreateAccountView(CreateView):
@@ -267,6 +276,7 @@ class CreateAccountView(CreateView):
     template_name = 'project/create_account_form.html'
 
     def form_valid(self, form):
+        '''Creates a profile and logs the user in'''
         response =  super().form_valid(form)
         Profile.objects.create( # creates a profile with the credentials
             user = self.object,
@@ -278,4 +288,5 @@ class CreateAccountView(CreateView):
         return response
 
     def get_success_url(self):
+        '''After successful creation, redirects to the home page'''
         return reverse('home')

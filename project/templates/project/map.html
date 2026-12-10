@@ -1,6 +1,10 @@
-{% extends 'project/base.html' %}
+<!-- File: project/templates/project/map.html
+Author: Gab Alingog (galingog@bu.edu), 12/09/2026
+Description: Map with pins of listings -->
 
+{% extends 'project/base.html' %}
 {% block content %}
+
 <div class="map-page">
     <div class="map-heading">
         <div>
@@ -9,6 +13,7 @@
             <p>Tap a pin to see what's waiting for pickup.</p>
         </div>
 
+        <!-- Category filter -->
         <div class="map-select">
             <select id="category">
                 <option value="">All categories</option>

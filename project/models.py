@@ -1,3 +1,7 @@
+# File: project/models.py
+# Author: Gab Alingog (galingog@bu.edu), 12/09/2026
+# Description: Data models of the application and its relationship to one another
+
 from django.db import models
 from django.contrib.auth.models import User
 

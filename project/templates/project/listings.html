@@ -1,6 +1,10 @@
-{% extends 'project/base.html' %}
+<!-- File: project/templates/project/listings.html
+Author: Gab Alingog (galingog@bu.edu), 12/09/2026
+Description: All available listings and filter categories -->
 
+{% extends 'project/base.html' %}
 {% block content %}
+
 <section class="page-intro">
     <div>
         <span class="eyebrow">Boston University move-out</span>
@@ -65,6 +69,7 @@
     {% endfor %}
 </div>
 
+<!-- Page navigation -->
 {% if is_paginated %}
 <nav class="pagination">
     {% if page_obj.has_previous %}

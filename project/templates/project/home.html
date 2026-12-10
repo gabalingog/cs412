@@ -1,5 +1,8 @@
-{% extends 'project/base.html' %}
+<!-- File: project/templates/project/home.html
+Author: Gab Alingog (galingog@bu.edu), 12/09/2026
+Description: Home page of the application, has basic information -->
 
+{% extends 'project/base.html' %}
 {% block content %}
 
 <section class="home-hero">
@@ -15,12 +18,14 @@
     </div>
 </section>
 
+<!-- Breakdown of website listings -->
 <section class="impact-strip">
     <div><strong>{{claimed}}</strong><span>items claimed</span></div>
     <div><strong>{{available}}</strong><span>available now</span></div>
     <a href="{% url 'leaderboard' %}">Meet our top neighbors →</a>
 </section>
 
+<!-- Simple information on how the website works -->
 <section class="home-section">
     <div class="home-section-heading">
         <div>
@@ -60,6 +65,7 @@
     </div>
 </section>
 
+<!-- Newest listings posted -->
 <section class="home-section">
     <div class="home-section-heading compact">
         <div>

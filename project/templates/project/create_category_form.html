@@ -1,3 +1,7 @@
+<!-- File: project/templates/project/create_category_form.html
+Author: Gab Alingog (galingog@bu.edu), 12/09/2026
+Description: Create a new category for listings -->
+
 {% extends 'project/base.html' %}
 {% block content %}
 
@@ -7,6 +11,7 @@
         <h1>Add a new category</h1>
     </div>
 
+    <!-- Form to fill out -->
     <form method="POST" class="form-card">
         {% csrf_token %}
         <table>

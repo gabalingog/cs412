@@ -1,3 +1,7 @@
+# File: project/forms.py
+# Author: Gab Alingog (galingog@bu.edu), 12/09/2026
+# Description: Forms connected to views.py and the fields it can access
+
 from django import forms
 from .models import *
 from django.contrib.auth.forms import UserCreationForm

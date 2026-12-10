@@ -1,12 +1,17 @@
-{% extends 'project/base.html' %}
+<!-- File: project/templates/project/create_listing_form.html
+Author: Gab Alingog (galingog@bu.edu), 12/09/2026
+Description: Create a new item listing -->
 
+{% extends 'project/base.html' %}
 {% block content %}
+
 <div class="form-page">
     <div class="form-heading">
         <span class="eyebrow">Add a few details</span>
         <h1>Post a free item</h1>
     </div>
 
+    <!-- Form to fill out -->
     <form method="POST" enctype="multipart/form-data" class="form-card">
         {% csrf_token %}
         <p class="form-note">Don't see your category? <a href="{% url 'create_category' %}">Add a new category</a></p>
