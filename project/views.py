@@ -171,10 +171,12 @@ class UpdateClaimView(ProjectLoginRequiredMixin, UpdateView):
     def form_valid(self, form):
         '''Updates also the listing if successful claim; listing unavailable and vice versa if cancelled'''
         listing = form.instance.listing
+        # If claimed, listing is claimed
         if form.instance.status == 'claimed':
             listing = form.instance.listing
             listing.status = 'claimed'
             listing.save()
+        # If cancelled, listing is back to being available
         elif form.instance.status == 'cancelled':
             listing.status = 'available'
             listing.save()

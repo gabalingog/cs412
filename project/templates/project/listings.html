@@ -15,11 +15,13 @@ Description: All available listings and filter categories -->
 
 <div class="section-header">
     <h2>Available near campus</h2>
+    <!-- Number of items -->
     <p>{{page_obj.paginator.count}} items available</p>
 </div>
 
 <form action="" method="GET" class="filter-bar">
     <div class="select-wrap">
+        <!-- Filter for categories -->
         <select name="category">
             <option value="">All categories</option>
             {% for c in categories %}
@@ -27,12 +29,14 @@ Description: All available listings and filter categories -->
             {% endfor %}
         </select>
     </div>
+    <!-- Search bar, only searches listing titles -->
     <div class="search-wrap">
         <input type="text" name="q" value="{{sel_q}}" placeholder="Search free items...">
     </div>
     <input type="submit" value="Filter">
 </form>
 
+<!-- Details of each listing -->
 <div class="listing-grid">
     {% for listing in listings %}
     <article class="listing-card">

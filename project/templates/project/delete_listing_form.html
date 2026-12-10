@@ -16,6 +16,7 @@ Description: Delete a listing the user themselves created -->
         {% csrf_token %}
         <p class="delete-warning">This cannot be undone. Are you sure you want to delete?</p>
 
+        <!-- Deletes by pressing the delete button -->
         <div class="form-actions">
             <form action="{% url 'listing_detail' listing.pk %}" method="GET" class="form-cancel">
                 <input type="submit" value="Cancel" class="button secondary">

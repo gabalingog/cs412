@@ -11,6 +11,7 @@ class Category(models.Model):
     name = models.TextField(blank=False)
 
     def __str__(self):
+        '''String representation'''
         return self.name
 
 # class Neighborhood(models.Model):
@@ -26,6 +27,7 @@ class Profile(models.Model):
     phone = models.TextField(blank=True)
 
     def __str__(self):
+        '''String representation'''
         return f'{self.first_name} {self.last_name}'
 
 class Listing(models.Model):
@@ -46,6 +48,7 @@ class Listing(models.Model):
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='available')
 
     def __str__(self):
+        '''String representation'''
         return f'{self.poster} posted {self.category} item {self.title} {self.description} at {self.address}'
 
 class Claim(models.Model):
@@ -61,5 +64,6 @@ class Claim(models.Model):
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='on the way')
 
     def __str__(self):
+        '''String representation'''
         return f'{self.claimer} {self.status} {self.listing}'
     

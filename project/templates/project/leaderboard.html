@@ -36,6 +36,7 @@ Description: Breakdown of top posters and top claimers of the website data -->
                     <span class="avatar">{{p.profile.first_name|slice:":1"|upper}}{{p.profile.last_name|slice:":1"|upper}}</span>
                     {{p.profile.first_name}} {{p.profile.last_name}}
                 </div>
+                <!-- Number of total listings posted -->
                 <div class="detail">{{p.total}}</div>
             </div>
             {% empty %}
@@ -46,6 +47,7 @@ Description: Breakdown of top posters and top claimers of the website data -->
         </div>
     </div>
 
+    <!-- Top Claimers -->
     <div class="leader-card">
         <div class="leader-title">
             <div class="leader-icon"></div>
@@ -70,6 +72,7 @@ Description: Breakdown of top posters and top claimers of the website data -->
                     <span class="avatar">{{p.profile.first_name|slice:":1"|upper}}{{p.profile.last_name|slice:":1"|upper}}</span>
                     {{p.profile.first_name}} {{p.profile.last_name}}
                 </div>
+                <!-- Number of total claims made -->
                 <div class="detail">{{p.total}}</div>
             </div>
             {% empty %}

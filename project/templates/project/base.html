@@ -28,18 +28,22 @@ Description: Base of the application, contains the navigation -->
                         <li><a href="{% url 'home' %}">Home</a></li>
                         <li><a href="{% url 'listings' %}">Listings</a></li>
 
+                        <!-- Only if user is logged in -->
                         {% if request.user.is_authenticated %}
                             <li><a href="{% url 'create_listing' %}">Post</a></li>
                             <li><a href="{% url 'map' %}">Map</a></li>
                             <li><a href="{% url 'user_profile' %}">Profile</a></li>
                             <li><a href="{% url 'leaderboard' %}">Leaderboard</a></li>
                         {% else %}
+                        <!-- Shown regardless of authentication -->
                             <li><a href="{% url 'project_login' %}">Login</a></li>
                         {% endif %}
                     </ul>
 
+                    <!-- Logout button if user is logged in -->
                     <div class="account">
                         {% if request.user.is_authenticated %}
+                            <!-- Shows which account -->
                             <span>Logged in as <strong>@{{request.user}}</strong></span>
                             <form action="{% url 'project_logout' %}" method="POST">
                                 {% csrf_token %}

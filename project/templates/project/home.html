@@ -5,6 +5,7 @@ Description: Home page of the application, has basic information -->
 {% extends 'project/base.html' %}
 {% block content %}
 
+<!-- Home page design -->
 <section class="home-hero">
     <div class="home-hero-copy">
         <span class="eyebrow">BU's free move-out marketplace</span>
@@ -18,7 +19,7 @@ Description: Home page of the application, has basic information -->
     </div>
 </section>
 
-<!-- Breakdown of website listings -->
+<!-- Breakdown of website data -->
 <section class="impact-strip">
     <div><strong>{{claimed}}</strong><span>items claimed</span></div>
     <div><strong>{{available}}</strong><span>available now</span></div>
@@ -76,6 +77,7 @@ Description: Home page of the application, has basic information -->
     </div>
 
     <div class="featured-grid">
+        <!-- Loops thru each posting in latest to render the details -->
         {% for l in latest %}
         <a class="featured-card" href="{% url 'listing_detail' l.pk %}">
             <div class="item-art"><img src="{{l.image.url}}" alt="{{l.title}}"></div>
@@ -97,6 +99,7 @@ Description: Home page of the application, has basic information -->
     </div>
 </section>
 
+<!-- Footer -->
 <section class="home-cta">
     <div class="cta-pin">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>

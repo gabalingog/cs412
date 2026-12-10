@@ -14,6 +14,7 @@ Description: Create a new item listing -->
     <!-- Form to fill out -->
     <form method="POST" enctype="multipart/form-data" class="form-card">
         {% csrf_token %}
+        <!-- Redirects to page to create a category -->
         <p class="form-note">Don't see your category? <a href="{% url 'create_category' %}">Add a new category</a></p>
         <br>
         <table>

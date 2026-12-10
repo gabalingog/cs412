@@ -13,6 +13,7 @@ Description: Profile of logged in user, has listings and claims -->
     </div>
 </div>
 
+<!-- Listings of user -->
 <section class="profile-section">
     <div class="section-header with-action">
         <div>
@@ -56,6 +57,7 @@ Description: Profile of logged in user, has listings and claims -->
     </div>
 </section>
 
+<!-- Claims of user -->
 <section class="profile-section">
     <div class="section-header">
         <h2>My Claims</h2>
@@ -70,6 +72,7 @@ Description: Profile of logged in user, has listings and claims -->
             <div class="detail"></div>
         </div>
 
+        <!-- Details of each claim -->
         {% for claim in user_claims %}
         <div class="mc-table-row">
             <div class="detail profile-item">
